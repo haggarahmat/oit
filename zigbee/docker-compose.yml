@@ -1,0 +1,20 @@
+services:
+ zigbee-sim-local:
+  build:
+   context: .
+   dockerfile: Dockerfile
+  container_name: zigbee-sim-local
+  network_mode: "host"
+  restart: unless-stopped
+  env_file:
+    - ../.env
+  environment:
+    - MQTT_HOST=127.0.0.1
+    - MQTT_PORT=1883
+  volumes:
+    - ./logs.zigbee:/app/logs.zigbee
+  command:
+    - sh
+    - -c
+    - |
+      python -u sim_zigbee.py 2>&1 | tee -a /app/logs.zigbee	
